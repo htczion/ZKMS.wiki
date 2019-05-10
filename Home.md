@@ -85,7 +85,7 @@ For example:
 ## 3.1 Bind ZKMS
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMS is an Android service which provided by HTC Zion Vault APP, so the first thing is that you shall prepare a HTC Exodus device.
 
- <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/3.png" align="middle" width="700"></p>
+ <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/3.png" align="middle" width="50"></p>
     
 <p align="center"> <b>Figure 3. HTC Zion Vault App Icon</b></p>
 
