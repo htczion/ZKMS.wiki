@@ -25,7 +25,7 @@ HTC Zion Vault App| Unnecessary  |  Mandatory |   |
 
 ## 1.1 Get ZKMS files and documents at GitHub
 
-Any collaborator can get the latest ZKMS file and document at https://github.com/htczion/ZKMS
+Any collaborator can get the latest ZKMS file at https://github.com/htczion/ZKMS/releases
 
  <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/2.png" align="middle" width="700"></p>
     
