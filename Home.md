@@ -4,7 +4,7 @@ Integration guide for creating a wallet using Zion Key Management Service
 
 # 1. Introduction
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMS (Zion Key Management Service) is a service which allows users to control the seed more safety. Currently, HTC Exodus had built-in Zion protection mechanism, all secure operations (enter pin, show seed, sign transaction…) will be operated on the trust OS and all secure data will not be exposed on android world.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMS (Zion Key Management Service) is a service which provides a way for developer to control the seed safety. Currently, HTC Exodus had built-in Zion protection mechanism, all secure operations (enter pin, show seed, sign transaction…) will be operated on the trust OS and all secure data will not be exposed on Android world.
  
  <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/1.png" align="middle" width="700"></p>
     
