@@ -29,6 +29,7 @@ Any collaborator can get the latest ZKMS file which is ZKMSaar-Htc_partner1-rele
 
 ## 1.2 API execution result
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Most of methods in ZKMS can return a result value, and you can find the definitions in RESULT class. If method can’t work properly, please check the return value of RESULT class.
+All result definitions can be found at [https://github.com/htczion/ZKMS/wiki/RESULT.java](https://github.com/htczion/ZKMS/wiki/RESULT.java)
 
 # 2. Environment setup
 
