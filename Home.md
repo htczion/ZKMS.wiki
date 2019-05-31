@@ -379,7 +379,7 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
     
             {
     
-               "path": "m/44'/02'/0'/0/0",
+               "path": "m/44'/0'/0'/0/0",
     
                "tx_id": "9c6700b994e811bc6c4ca6c83a3776fafa4f720f06a2240d3efb451791aa7b8b",
     
