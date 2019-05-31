@@ -414,7 +414,7 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
     
                  {
     
-                     "path": "m/44'/02'/0'/0/0",
+                     "path": "m/44'/0'/0'/0/0",
     
                      "amount": "002d3101"
     
