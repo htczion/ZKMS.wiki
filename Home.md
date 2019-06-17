@@ -61,8 +61,10 @@ Press the “Make project” button or following command below to build your APP
 
 ## 2.4 Access ZKMS APIs
 ### WAY1: Get Zion Access permission
- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMS provided two ways for sdk users to access ZKMS APIs. The first way is Zion permission. If the user granted Zion permission, your wallet APP can start to access ZKMS APIs. 
-
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMS provided two ways for sdk users to access ZKMS APIs. The first way is Zion permission. If the user granted Zion permission, your wallet APP can start to access ZKMS APIs. The wallet APP should declare ACCESS_ZION permission in AndroiManifest.xml and implement the code for granting this permission.
+```java
+    <uses-permission android:name="com.htc.wallet.permission.ACCESS_ZION" />
+```
 ### WAY2: Sign APK with HTC Zion signature
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The another way for the wallet APP to access ZKMS APIs without any permission prompt is checking APK's signature. HTC Zion Vault APK will check the ZKMS users to see if the APK with ZKMS is trusted or not by checking the SHA-256 key of provider’s signature. Therefore, you should give us the SHA-256 key of your provider’s signature. To get the SHA-256 key, you can use the following command on terminal.
 
