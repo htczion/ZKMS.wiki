@@ -61,7 +61,7 @@ Press the “Make project” button or following command below to build your APP
 
 ## 2.4 Access ZKMS APIs
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;There are two ways for sdk users to access ZKMS APIs. 
-They are separately APP permission dynamically or sign APK statically.
+They are separately invoking APP permission or signing APK.
 ### WAY1: Get Zion Access permission
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The wallet APP should declare ACCESS_ZION permission in AndroiManifest.xml and implement the code for granting this permission. If the user granted Zion permission, your wallet APP can start to access ZKMS APIs.
 ```java
