@@ -623,7 +623,7 @@ The parameters of extra tag are specific as:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_decimal: A number divider for display (each token has its decimal define, please must fill the correct decimal of target token)
 
- <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/9.png" align="middle" width="700"></p>
+ <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/9.png" align="middle" width="280"></p>
     
 <p align="center"> <b>Figure 9. Show the security UI with ERC20 extra tag for sign a transaction</b></p>
 
@@ -682,7 +682,7 @@ event Approval(address indexed tokenOwner, address indexed spender, uint tokens)
 }
 ```
 
- <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/10.png" align="middle" width="700"></p>
+ <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/10.png" align="middle" width="280"></p>
     
 <p align="center"> <b>Figure 10. Show the security UI for sign a ERC721 transaction</b></p>
 
@@ -695,7 +695,7 @@ event Approval(address indexed tokenOwner, address indexed spender, uint tokens)
 ```java
 int result = mZKMS.clearSeed(unique_id);
 ```
- <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/11.png" align="middle" width="700"></p>
+ <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/11.png" align="middle" width="280"></p>
     
 <p align="center"> <b>Figure 11. Show the security UI for clear an existing seed</b></p>
 
@@ -717,7 +717,7 @@ Any PIN confirm action will also show a security UI for user to input PIN.
 ```java
 int result = mZKMS.confirmPIN(unique_id, resId = 3);
 ```
- <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/13.png" align="middle" width="700"></p>
+ <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/13.png" align="middle" width="280"></p>
     
 <p align="center"> <b>Figure 13. Show the security UI for user to confirm their PIN code</b></p>
 
@@ -766,6 +766,6 @@ int result = mZKMS.signMessage(unique_id, coin_type, strJson, ByteArrayHolderPar
 ```
 Basically, a message data in JSON should contain version and data tags.
 
- <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/15.png" align="middle" width="700"></p>
+ <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/15.png" align="middle" width="280"></p>
     
 <p align="center"> <b>Figure 15. Show the security UI for user to confirm the signing message operation</b></p>
