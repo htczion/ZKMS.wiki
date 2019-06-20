@@ -202,7 +202,8 @@ Log.d(TAG, "init("+mPID+","+ mZKMS_version+") result=" + intValue);
 ```
 To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For ZKMA and ROM compatibility, History.txt described each ZKMA version and its compatible with ApiVersion in ROM as the format below.
+### Compatibility:  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For ZKMA and ROM compatibility, README.md described each ZKMA version and its compatible with ApiVersion in ROM as the format below.
 
     
 
