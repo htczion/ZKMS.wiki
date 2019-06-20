@@ -221,7 +221,7 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
     
     2.0.0 , ZKMS_ver= 2.0.0
 
-For example, 1.1.0 (0.0003.01010001) is one of the version TAG in history.txt.
+For example, 1.1.0 (0.0003.01010001) is one of the version TAG in README.md.
 
 &nbsp;&nbsp;&nbsp;&nbsp;`1.1.0` is ZKMA version which depending on ZKMA.AAR update
 
