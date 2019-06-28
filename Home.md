@@ -856,3 +856,99 @@ Message data in JSON should contain version and data tags.
  <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/15.png" align="middle" width="280"></p>
     
 <p align="center"> <b>Figure 15. Trusted UI message signing confirmation</b></p>
+
+### 4. Demo:  
+This is a simple demo for API usage.  
+```java
+public class MainActivity extends AppCompatActivity {
+    public static final String TAG = "MainActivity";
+    private static Activity sActivity;
+    private IZKMS mZKMS;
+    public int mPID;
+    int intValue = RESULT.UNKNOWN;
+    String mZKMS_version;
+    String mStrApiVersion;
+    long uid;
+    String wallet_name = "MyWallet";
+    String sha256 = "123456789";
+    Handler mHandler;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        sActivity = this;
+        setContentView(R.layout.activity_main);
+    }
+
+    public void getPermissions(View v){
+        Intent intent = new Intent();
+        intent.setClass(sActivity, TargetActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(intent);
+    }
+
+    ZKMSConnection mZKMSConnection = new ZKMSConnection();
+    private class ZKMSConnection implements ServiceConnection
+    {
+        public void onServiceConnected(ComponentName name, IBinder binder)
+        {
+            Log.i(TAG,"onServiceConnected");
+            try
+            {
+                mZKMS = IZKMS.Stub.asInterface(binder);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
+
+        @Override
+        public void onServiceDisconnected(ComponentName componentName)
+        {
+            Log.i(TAG,"onServiceDisconnected");
+        }
+    }
+    
+    public void bindService(View v){
+        Intent intent = new Intent();
+        intent.setAction("com.htc.wallet.server.ZKMS");
+        intent.setPackage("com.htc.wallet");
+        boolean bBind = MainActivity.this.bindService(intent, mZKMSConnection, Service.BIND_AUTO_CREATE);
+        if(bBind == true)
+            Log.d(TAG, "bind ZKMS success!");
+        else
+            Log.d(TAG, "ROM not support ZKMS.");
+    }
+
+    public void demoAPIs(View v){
+        mHandler = new Handler();
+        mHandler.post(apiRunnable);
+    }
+
+    final Runnable apiRunnable = new Runnable() {
+        @Override
+        public void run() {
+            try {
+                if ((ActivityCompat.checkSelfPermission(sActivity, CONSTANT.PERMISSION_ACCESS_ZION) != PackageManager.PERMISSION_GRANTED) ||
+                   (mZKMS == null)) {
+                    Toast.makeText(sActivity,"No ACCESS_ZION permission or bind ZKMS", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                // call ZKMS APIs in background thread
+                // 1. init
+                mPID = android.os.Process.myPid();
+                mZKMS_version = com.htc.wallet.server.BuildConfig.VERSION_NAME;
+                intValue = mZKMS.init(mPID, com.htc.wallet.server.BuildConfig.VERSION_NAME);
+                // 2. getApiVersion
+                mStrApiVersion = mZKMS.getApiVersion();
+                // 3. register
+                uid = mZKMS.register(wallet_name, sha256);
+                // 4. create Seed
+                intValue = mZKMS.createSeed(uid);
+            } catch (RemoteException e) {
+                e.printStackTrace();
+            }
+        }
+    };
+}
+```
