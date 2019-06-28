@@ -929,7 +929,7 @@ public class MainActivity extends AppCompatActivity {
         @Override
         public void run() {
             try {
-                if ((ActivityCompat.checkSelfPermission(sActivity, CONSTANT.PERMISSION_ACCESS_ZION) != PackageManager.PERMISSION_GRANTED) ||
+                if ((ActivityCompat.checkSelfPermission(sActivity, "com.htc.wallet.permission.ACCESS_ZION") != PackageManager.PERMISSION_GRANTED) ||
                    (mZKMS == null)) {
                     Toast.makeText(sActivity,"No ACCESS_ZION permission or bind ZKMS", Toast.LENGTH_LONG).show();
                     return;
