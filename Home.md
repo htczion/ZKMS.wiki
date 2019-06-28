@@ -879,7 +879,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
     }
 
-    public void getPermissions(View v){
+    public void getPermissions(View v){ // 1. get ACCESS_ZION permission
         Intent intent = new Intent();
         intent.setClass(sActivity, TargetActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -909,7 +909,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
     
-    public void bindService(View v){
+    public void bindService(View v){ // 2. bind ZKMS Service
         Intent intent = new Intent();
         intent.setAction("com.htc.wallet.server.ZKMS");
         intent.setPackage("com.htc.wallet");
@@ -920,7 +920,7 @@ public class MainActivity extends AppCompatActivity {
             Log.d(TAG, "ROM not support ZKMS.");
     }
 
-    public void demoAPIs(View v){
+    public void demoAPIs(View v){ // 3. call ZKMS APIs in background thread
         mHandler = new Handler();
         mHandler.post(apiRunnable);
     }
@@ -934,16 +934,15 @@ public class MainActivity extends AppCompatActivity {
                     Toast.makeText(sActivity,"No ACCESS_ZION permission or bind ZKMS", Toast.LENGTH_LONG).show();
                     return;
                 }
-                // call ZKMS APIs in background thread
-                // 1. init
+                // 3-1. init
                 mPID = android.os.Process.myPid();
                 mZKMS_version = com.htc.wallet.server.BuildConfig.VERSION_NAME;
                 intValue = mZKMS.init(mPID, com.htc.wallet.server.BuildConfig.VERSION_NAME);
-                // 2. getApiVersion
+                // 3-2. getApiVersion
                 mStrApiVersion = mZKMS.getApiVersion();
-                // 3. register
+                // 3-3. register
                 uid = mZKMS.register(wallet_name, sha256);
-                // 4. create Seed
+                // 3-4. call ZKMS APIs, ex: create Seed
                 intValue = mZKMS.createSeed(uid);
             } catch (RemoteException e) {
                 e.printStackTrace();
