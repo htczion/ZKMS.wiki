@@ -24,8 +24,22 @@ HTC Zion Vault App| Unnecessary  |  Mandatory |   |
 **Table 1. A comparison between ZKMA and ZKMS library**
 
 ## 1.1 Get ZKMS files and documents from GitHub
-
-Any collaborator can get the latest ZKMS file, ZKMSaar-Htc_partner1-release.AAR, at https://github.com/htczion/ZKMS/releases
+Step 1. Add the JitPack repository to your .\build.gradle.
+```java
+	allprojects {
+		repositories {
+			...
+			maven { url 'https://jitpack.io' }
+		}
+	}
+```
+Step 2. Add the dependency to .\app\biuld.gradle
+```java
+	dependencies {
+	        implementation 'com.github.htczion:ZKMS:version'
+	}
+```
+The current AAR veraion: [![](https://jitpack.io/v/htczion/ZKMS.svg)](https://jitpack.io/#htczion/ZKMS)  
 
 ## 1.2 API execution result
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Most functions in ZKMS return a value. Definitions are listed in the RESULT class. If a function doesn't seem to work, please check the return value in the RESULT class.
