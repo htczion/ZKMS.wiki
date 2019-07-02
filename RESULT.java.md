@@ -11,7 +11,7 @@ public class RESULT {
     // Generic Errors
     public static  final int SUCCESS        =  0; //
     public static  final int NOT_ROOTED     =  0; //
-    public static  final int REGISTER_FAILED =  0; // register API return non-ZERO value as unique_id
+    public static  final int REGISTER_FAILED =  0; // register API return non-ZERO value as unique_id, negative as error.
 
     public static  final int E_SDK_GENERIC_ERROR  =  -10000;
     public static  final int E_SDK_INVALID_ARG    =  E_SDK_GENERIC_ERROR - 303;
