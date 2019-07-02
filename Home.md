@@ -379,6 +379,17 @@ receivePublicKeyHolder = mZKMS.getReceivePublicKeyWithIdx(unique_id, coin_type, 
 ```
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
+### 3.10.1 Getting the extended public key
+ 
+ZKMS can output the account xPub key in BIP44 format.
+
+```java
+PublicKeyHolder xPubKeyHolder = mZKMS.getAccountExtPublicKey(long unique_id, int purpose, int coinType, int account);  // BIP44: m/purpose'/coin'/account'
+```
+
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
+
+
 ## 3.11 Signing your transaction
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Wallet apps can use this function to transfer crytocurrency to other account addresses. Users are prompted for their passcode before executing the sign operation. Note: Signing operation will not upload the transaction on chains. Your app must upload it on its own.
