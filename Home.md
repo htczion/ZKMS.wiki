@@ -26,18 +26,18 @@ HTC Zion Vault App| Unnecessary  |  Mandatory |   |
 ## 1.1 Get ZKMS files and documents from GitHub
 Step 1. Add the JitPack repository to your .\build.gradle.
 ```java
-	allprojects {
-		repositories {
-			...
-			maven { url 'https://jitpack.io' }
-		}
+allprojects {
+	repositories {
+		...
+		maven { url 'https://jitpack.io' }
 	}
+}
 ```
 Step 2. Add the dependency to .\app\biuld.gradle , ex: version is 3.3.0b  
 ```java
-	dependencies {
-	        implementation 'com.github.htczion:ZKMS:<version>'
-	}
+dependencies {
+        implementation 'com.github.htczion:ZKMS:<version>'
+}
 ```
 The current AAR veraion: [![](https://jitpack.io/v/htczion/ZKMS.svg)](https://jitpack.io/#htczion/ZKMS)  
 
