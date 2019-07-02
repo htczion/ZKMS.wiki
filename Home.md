@@ -381,13 +381,12 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 
 ### 3.10.1 Getting the extended public key
  
-ZKMS can output the account xPub key in BIP44 format.
+ZKMS can output xPub keys in BIP44 format.
 
 ```java
 PublicKeyHolder accountxPubKey = mZKMS.getAccountExtPublicKey(long unique_id, int purpose, int coinType, int account);  // BIP44: m/purpose'/coin'/account'
 
 PublicKeyHolder bipxPubKey = mZKMS.getBipExtPublicKey(long unique_id, int purpose, int coinType, int account, int change, int index);  // BIP44: m/purpose'/coin'/account/change/index'
-
 ```
 
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
