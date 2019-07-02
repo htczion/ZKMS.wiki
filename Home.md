@@ -23,7 +23,7 @@ HTC Zion Vault App| Unnecessary  |  Mandatory |   |
 
 **Table 1. A comparison between ZKMA and ZKMS library**
 
-## 1.1 Get ZKMS files and documents from GitHub
+## 1.1 Configure build environment
 Step 1. Add the JitPack repository to your .\build.gradle.
 ```java
 allprojects {
