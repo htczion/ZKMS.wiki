@@ -880,7 +880,7 @@ public class MainActivity extends AppCompatActivity {
     public int mPID;
     int intValue = RESULT.UNKNOWN;
     String mZKMS_version;
-    String mStrApiVersion;
+    String mApi_Version;
     long uid;
     String wallet_name = "MyWallet";
     String sha256 = "123456789";
@@ -952,7 +952,7 @@ public class MainActivity extends AppCompatActivity {
                 mZKMS_version = com.htc.wallet.server.BuildConfig.VERSION_NAME;
                 intValue = mZKMS.init(mPID, com.htc.wallet.server.BuildConfig.VERSION_NAME);
                 // 3-2. getApiVersion
-                mStrApiVersion = mZKMS.getApiVersion();
+                mApi_Version = mZKMS.getApiVersion();
                 // 3-3. register
                 uid = mZKMS.register(wallet_name, sha256);
                 // 3-4. call ZKMS APIs, ex: create Seed
