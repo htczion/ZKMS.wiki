@@ -33,7 +33,7 @@ Step 1. Add the JitPack repository to your .\build.gradle.
 		}
 	}
 ```
-Step 2. Add the dependency to .\app\biuld.gradle , ex: <version> is 3.3.0b  
+Step 2. Add the dependency to .\app\biuld.gradle , ex: version is 3.3.0b  
 ```java
 	dependencies {
 	        implementation 'com.github.htczion:ZKMS:<version>'
