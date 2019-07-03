@@ -690,9 +690,11 @@ public class MainActivity extends AppCompatActivity {
     String mZKMS_version;
     String mStrApiVersion;
     long uid;
-    String wallet_name = "MyWallet";
-    String sha256 = "123456789";
+    String wallet_name = "com.htc.MyWallet";
+    String sha256;
     Handler mHandler;
+    HandlerThread mHandlerThread;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -742,7 +744,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void demoAPIs(View v){ // 3. call ZKMS APIs in background thread
-        mHandler = new Handler();
+        if( mHandlerThread == null ) {
+            mHandlerThread = new HandlerThread("ZKMS_BackgroundThread");
+        }
+        mHandlerThread.start();
+        mHandler = new Handler(mHandlerThread.getLooper());
         mHandler.post(apiRunnable);
     }
 
@@ -762,6 +768,7 @@ public class MainActivity extends AppCompatActivity {
                 // 3-2. getApiVersion
                 mStrApiVersion = mZKMS.getApiVersion();
                 // 3-3. register
+                sha256 = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
                 uid = mZKMS.register(wallet_name, sha256);
                 // 3-4. call ZKMS APIs..., ex: create Seed
                 intValue = mZKMS.createSeed(uid);
