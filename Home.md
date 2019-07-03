@@ -138,12 +138,12 @@ else
     int result = mZKMS.init(mPID, mZKMS_version);
     switch (result) {
         case RESULT.E_ZKMA_TOO_OLD:
-        // App should prompt the user to update APK or ROM
+            // App should prompt the user to update APK or ROM
             showUpdateDialog(mActivity, " PLEASE UPDATE Zion Vault APP or SYSTEM");
             break;
         case RESULT.E_SDK_ROM_SERVICE_TOO_OLD:
         case RESULT.E_SDK_ROM_TZAPI_TOO_OLD:
-        // App should prompt the user to update ROM
+            // App should prompt the user to update ROM
             showUpdateDialog(mActivity, "PLEASE UPDATE YOUR SYSTEM");
             break;
         case RESULT.E_TEEKM_TAMPERED:
