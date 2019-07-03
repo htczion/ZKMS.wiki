@@ -233,18 +233,6 @@ If unique_id returns 0, registration has failed. Additionally, a wallet_name can
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To prevent the Trust Zone blocked UI thread, the developer must call this API in a background thread.
 
 ## 3.6 Creating a new seed for your wallet
-### 3.6.1 Set the keyboard type for passcode
-If no seed exists, you can set keyboard type as either qwertypad for a QWERTY layout or numberpad for a numeric layout.
-  ```java
- // nType= 0:qwertypad(default), 1:numberpad
- int result = mZKMS.setKeyboardType(unique_id, nType);
-```
-To prevent the Trust Zone blocked UI thread, the developer must call this API in a background thread.
-
- <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/setKeyboardType_both.png" align="middle" width="360"></p>
-<p align="center"> <b>Figure 5-1. two keyboard type</b></p>
-
-### 3.6.2 Creating a new seed
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the user has not used cryptocurrency before, they will need to create a new wallet and generate new seeds. The createSeed function has been provided for this purpose. After invoking this function, the user will be prompted to set a passcode. Any seed-related function will prompt the user for this passcode.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Once the passcode setup is complete, the user will be asked to write down 12 words that represent their cryptographic seed (we call this the “12-word recovery phrase”). To ensure the user has accurately recorded the 12-word recovery phrase, they will be prompted to re-enter for confirmation before continuing.
@@ -258,18 +246,6 @@ To prevent the Trust Zone blocked UI thread, the developer must call this API in
 <p align="center"> <b>Figure 5-2. Seed creation process from the perspective of the user</b></p>
 
 To prevent the Trust Zone blocked UI thread, the developer must call this API in a background thread.
-
-### 3.6.3 Change the keyboard type for a preexisting seed
-If there is a preexisting seed, the keyboard can still be specified as qwertypad or numberpad with the function changePIN_v2.
-The first screen will instruct the user to input the old PIN, and then the following screen will show the new keyboard specified by the nType parameter.
-  ```java
- // nType= 0:qwertypad(default), 1:numberpad
- int result = mZKMS.changePIN_v2(unique_id, nType);
-```
-To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
-
- <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/changePIN_v2_both.png" align="middle" width="360"></p>
-<p align="center"> <b>Figure 5-3. Change PIN V2</b></p>
 
 
 ## 3.7 Restoring an existing seed for your wallet
