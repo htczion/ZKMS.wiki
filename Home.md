@@ -68,21 +68,19 @@ src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/allow_Zion_Access
 
 ### WAY 2: Sign APK with HTC Zion signature
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The other way for a wallet app to access ZKMS APIs is checking APK's signature, which does not require a permission prompt. HTC Zion Vault APK will check ZKMS users to see if the APK with ZKMS is trusted by checking the  provider's signature in the form of a SHA-256 hash. For this to work, you should give us the SHA-256 hash of your provider signature. To get a SHA-256 hash, you can use the following terminal command:
-
-     _$ keytool -list -v -keystore <keystore path> -alias <key alias> -storepass <store password> -keypass <key password>_
+```java
+     $ keytool -list -v -keystore <keystore path> -alias <key alias> -storepass <store password> -keypass <key password>
+```
 
 For example:
 
+```java
     $ keytool -list -v -keystore testkey.jks -alias testkey -storepass 123456 -keypass 123456
-    
     ……
-    
     MD5: 43:35:0D:09:CB:9B:8B:DA:72:0B:E2:00:BE:0B:59:F2
-    
     SHA1: 28:A4:EC:BE:E6:DB:8B:F0:8B:21:96:6C:0A:29:45:83:94:C3:95:EA
-    
     SHA256: 67:29:26:4A:CD:35:1A:15:D4:2F:3D:00:9B:31:BB:40:0E:5E:82:41:76:BD:73:15:D0:DE:4E:4C:DA:BE:48:1C
-
+```
 > Any ZKMS user should send their SHA-256 hash to the HTC RD contact window for verification.
 
 ## 2.4 API execution result
@@ -101,102 +99,61 @@ Return value definitions can be found at [https://github.com/htczion/ZKMS/wiki/R
 To bind ZKMS, a wallet APP must implement the code snippet as below.
 ```java
 ZKMSConnection mZKMSConnection = new ZKMSConnection();
-
 private class ZKMSConnection implements ServiceConnection
-
 {
+    public void onServiceConnected(ComponentName name, IBinder binder)
+    {
+        try
+        {
+            mZKMS = IZKMS.Stub.asInterface(binder);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
 
-public void onServiceConnected(ComponentName name, IBinder binder)
-
-{
-
-try
-
-{
-
-mZKMS = IZKMS.Stub.asInterface(binder);
-
-}
-
-catch (Exception e)
-
-{
-
-e.printStackTrace();
-
-}
-
-}
-
-  
-  
-
-@Override
-
-public void onServiceDisconnected(ComponentName componentName)
-
-{
-
-}
-
+    @Override
+    public void onServiceDisconnected(ComponentName componentName)
+    {
+        // TODO: Error handling
+    }
 }
 ```
 Once you have the mZKMS object, you can call ZKMS APIs.
 
 ```java
 boolean bBind = bindService(intent, mZKMSConnection, Service.BIND_AUTO_CREATE);
-
 if(bBind == true)
-
-Log.d(TAG, "bind ZKMS success!");
-
+    Log.d(TAG, "bind ZKMS success!");
 else
-
-Util.showUpdateDialog(sActivity, "ROM not support ZKMS.");
+    Util.showUpdateDialog(sActivity, "ROM not support ZKMS.");
 ```
 ## 3.2 Initialize ZKMS
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Initialization prepares all resources and verifies that API function calls work correctly. For example, RESULT.E_SDK_SERVICE_TOO_OLD during initialization means the system service is too old to run, and to prompt the user to do a ROM update. Otherwise all APIs will return a failure or RuntimeException. The API requires two parameters to be provided by ZKMS: the API caller should provide the process ID (PID) and the ZKMS.aar version for validation by ZKMS.
 ```java
- int mPID = android.os.Process.myPid();
+    int mPID = android.os.Process.myPid();
+    String mZKMS_version = com.htc.wallet.server.BuildConfig.VERSION_NAME;
+    int result = mZKMS.init(mPID, mZKMS_version);
+    switch (result) {
+        case RESULT.E_ZKMA_TOO_OLD:
+        // App should prompt the user to update APK or ROM
+            showUpdateDialog(mActivity, " PLEASE UPDATE Zion Vault APP or SYSTEM");
+            break;
+        case RESULT.E_SDK_ROM_SERVICE_TOO_OLD:
+        case RESULT.E_SDK_ROM_TZAPI_TOO_OLD:
+        // App should prompt the user to update ROM
+            showUpdateDialog(mActivity, "PLEASE UPDATE YOUR SYSTEM");
+            break;
+        case RESULT.E_TEEKM_TAMPERED:
+            // App should prompt the user it’s rooted device
+            showUpdateDialog(mActivity, "SDK can't support Rooted device");
+            break;
 
-String mZKMS_version = com.htc.wallet.server.BuildConfig.VERSION_NAME;
-
-int result = mZKMS.init(mPID, mZKMS_version);
-
-switch (result) {
-
-case RESULT.E_ZKMA_TOO_OLD:
-
-// App should prompt the user to update APK or ROM
-
-showUpdateDialog(mActivity, " PLEASE UPDATE Zion Vault APP or SYSTEM");
-
-break;
-
-case RESULT.E_SDK_ROM_SERVICE_TOO_OLD:
-
-case RESULT.E_SDK_ROM_TZAPI_TOO_OLD:
-
-// App should prompt the user to update ROM
-
-showUpdateDialog(mActivity, "PLEASE UPDATE YOUR SYSTEM");
-
-break;
-
-case RESULT.E_TEEKM_TAMPERED:
-
-// App should prompt the user it’s rooted device
-
-showUpdateDialog(mActivity, "SDK can't support Rooted device");
-
-break;
-
-default:
-
-Log.d(TAG, "init("+mPID+","+ mZKMS_version+") result=" + intValue);
-
-}
+        default:
+            Log.d(TAG, "init("+mPID+","+ mZKMS_version+") result=" + intValue);
+    }
 ```
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
@@ -359,20 +316,14 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Because different types of crypto currency have different algorithms to generate the wallet address, ZKMS does not provide a way to retrieve an account address. Instead, it provides a way to retrieve the public key. Once the key is obtained, apps can generate their own account addresses.
 
 ```java
-   // A holder for store your key
-
+// A holder for store your key
 PublicKeyHolderParcel sendPublicKeyHolder, receivePublicKeyHolder;
 
 // You can get a public key for send or receive purpose, index can be increased by SDK or parameter.
-
 // coin_type: 0=BitCoin, 2=LiteCoin, 60=Ethereum
-
 sendPublicKeyHolder = mZKMS.getSendPublicKey(unique_id, coin_type);
-
 sendPublicKeyHolder = mZKMS.getSendPublicKeyWithIdx(unique_id, coin_type, keyIdx);
-
 receivePublicKeyHolder = mZKMS.getReceivePublicKey(unique_id, coin_type);
-
 receivePublicKeyHolder = mZKMS.getReceivePublicKeyWithIdx(unique_id, coin_type, keyIdx);
 ```
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
@@ -397,27 +348,17 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;With the seed and public key, you can sign transactions as appropriate for your coin type. To sign a transaction, you will need to pass data in the JSON format - including all raw transaction data for the signTransaction function. Signed raw transaction data bytes will be returned by the byteArrayHolderParcel parameter.
 
 ```java
-int result = mZKMS.signTransaction(unique_id, coin_type, rates, strJson, byteArrayHolderParcel);
-
-// a byte array holder to receive the transaction data
-
-public class ByteArrayHolder {
-
-private static final int DEFAULT_ARRAY_SIZE = 2*1024; // 2KB
-
-public byte[] byteArray;
-
-public long receivedLength;
-
-public ByteArrayHolder() {
-
-byteArray = new byte[DEFAULT_ARRAY_SIZE];
-
-receivedLength = 0;
-
-}
-
-}
+    int result = mZKMS.signTransaction(unique_id, coin_type, rates, strJson, byteArrayHolderParcel);
+    // a byte array holder to receive the transaction data
+    public class ByteArrayHolder {
+        private static final int DEFAULT_ARRAY_SIZE = 2*1024; // 2KB
+        public byte[] byteArray;
+        public long receivedLength;
+        public ByteArrayHolder() {
+            byteArray = new byte[DEFAULT_ARRAY_SIZE];
+            receivedLength = 0;
+        }
+    }
 ```
 
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
@@ -466,186 +407,103 @@ Fee = tx_inputs.amount - tx_outputs.amount - tx_changes.amount
 ### 3.11.2 JSON format examples:
 A. BitCoin:  
 ```java
-    // A bitcoin JSON sample
-    
-    {
-    
-           "tx_version": "01",
-    
-           "tx_inputs_count": "01",
-    
-           "tx_inputs": [
-    
-            {
-    
-               "path": "m/44'/0'/0'/0/0",
-    
-               "tx_id": "9c6700b994e811bc6c4ca6c83a3776fafa4f720f06a2240d3efb451791aa7b8b",
-    
-               "tx_index": "00",
-    
-               "scriptSig": "4104e0bf225f8998c7e3dc99899ce2f08d87969ee1bdc0f0759941134f375fd1e8eecba4db44e3f76dce7fd16262c2ca9e93628eafde3d5a6ffa99ae13e74bbc54f6ac",
-    
-               "sequence": "ffffffff",
-    
-               "amount": "e86f7932"
-    
-              }
-    
-             ],
-    
-             "tx_outputs_count": "01",
-    
-             "tx_outputs": [
-    
-              {
-    
-               "amount": "48bc4631",
-    
-               "address": "3P14159f73E4gFr7JterCCQh9QjiTjiZrG"
-    
-              }
-             ],
 
-             "tx_changes_count": "01",
-    
-             "tx_changes": [
-    
-                 {
-    
-                     "path": "m/44'/0'/0'/0/0",
-    
-                     "amount": "002d3101"
-    
-                 }
-    
-              ],
-    
-              "lock_time": "1234"
-    
+    // A bitcoin JSON sample
+    {
+        "tx_version": "01",
+        "tx_inputs_count": "01",
+        "tx_inputs": [
+            {
+                "path": "m/44'/0'/0'/0/0",
+                "tx_id": "9c6700b994e811bc6c4ca6c83a3776fafa4f720f06a2240d3efb451791aa7b8b",
+                "tx_index": "00",
+                "scriptSig": "4104e0bf225f8998c7e3dc99899ce2f08d87969ee1bdc0f0759941134f375fd1e8eecba4db44e3f76dce7fd16262c2ca9e93628eafde3d5a6ffa99ae13e74bbc54f6ac",
+                "sequence": "ffffffff",
+                "amount": "e86f7932"
+            }
+        ],
+        "tx_outputs_count": "01",
+        "tx_outputs": [
+            {
+                "amount": "48bc4631",
+                "address": "3P14159f73E4gFr7JterCCQh9QjiTjiZrG"
+            }
+        ],
+        "tx_changes_count": "01",
+        "tx_changes": [
+            {
+                "path": "m/44'/0'/0'/0/0",
+                "amount": "002d3101"
+            }
+        ],
+        "lock_time": "1234"
     }
-   ```
+```
 B. Litecoin:  
 ```java
     // A litecoin JSON sample
-    
     {
-    
-          "tx_version": "01",
-    
-          "tx_inputs_count": "01",
-    
-          "tx_inputs": [
-    
+        "tx_version": "01",
+        "tx_inputs_count": "01",
+        "tx_inputs": [
             {
-    
-             "path": "m/44'/02'/0'/0/0",
-    
-             "tx_id": "9c6700b994e811bc6c4ca6c83a3776fafa4f720f06a2240d3efb451791aa7b8b",
-    
-             "tx_index": "00",
-    
-             "scriptSig": "76a914feb5f43851477b22f68db0523351c4debbc67a7588ac",
-    
-             "sequence": "ffffffff",
-    
-             "amount": "e86f7932"
-    
+                "path": "m/44'/02'/0'/0/0",
+                "tx_id": "9c6700b994e811bc6c4ca6c83a3776fafa4f720f06a2240d3efb451791aa7b8b",
+                "tx_index": "00",
+                "scriptSig": "76a914feb5f43851477b22f68db0523351c4debbc67a7588ac",
+                "sequence": "ffffffff",
+                "amount": "e86f7932"
             }
-    
-          ],
-    
-    "tx_outputs_count": "01",
-    
-         "tx_outputs": [
-    
-          {
-    
-               "amount": "48bc4631",
-    
-               "address": "n4jjuARyw1nnHhta1fR5khPFS5i1BDakX6"
-    
-          }
-    
-         ],
-    
-    "tx_changes_count": "01",
-    
-      "tx_changes": [
-    
-       {
-    
-         "path": "m/44'/02'/0'/0/0",
-    
-         "amount": "002d3101"
-    
-       }
-    
-      ],
-    
-    "lock_time": "00"
-    
+        ],
+        "tx_outputs_count": "01",
+        "tx_outputs": [
+            {
+                "amount": "48bc4631",
+                "address": "n4jjuARyw1nnHhta1fR5khPFS5i1BDakX6"
+            }
+        ],
+        "tx_changes_count": "01",
+        "tx_changes": [
+            {
+                "path": "m/44'/02'/0'/0/0",
+                "amount": "002d3101"
+            }
+        ],
+        "lock_time": "00"
     }
-    
-   ```
+```
 C. Ethereum:  
 ```java
     // A ethereum JSON sample
-    
     {
-    
-      "path": "m/44'/60'/0'/0/0",
-    
-         "tx": {
-    
-           "nonce": "01",
-    
-           "gas_price": "09184e72a000",
-    
-           "gas_limit": "493e0",
-    
-           "to": "d8A7297522A2e30bE59f66e8CB2B06c89a50490c",
-    
-           "value": "38d7ea4c68000",
-    
-           "erc_flag": "0",
-    
-          "data": "",
-    
-           "chain_id": "04"
-    
-         }
-    
+        "path": "m/44'/60'/0'/0/0",
+        "tx": {
+            "nonce": "01",
+            "gas_price": "09184e72a000",
+            "gas_limit": "493e0",
+            "to": "d8A7297522A2e30bE59f66e8CB2B06c89a50490c",
+            "value": "38d7ea4c68000",
+            "erc_flag": "0",
+            "data": "",
+            "chain_id": "04"
+        }
     }
-    
-   ```
+```
+
 ```java
     // A Ethereum ERC20 JSON sample
-    
     {
-    
-       "path": "m/44'/60'/0'/0/0",
-    
-         "tx": {
-    
-             "nonce": "04",
-    
-             "gas_price": "0165a0bc00",
-    
-             "gas_limit": "928a",
-    
-             "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
-    
-             "value": "",
-    
-             "erc_flag": "20",
-    
-             "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
-    
-             "chain_id": "04"
-    
-          }
-    
+        "path": "m/44'/60'/0'/0/0",
+        "tx": {
+            "nonce": "04",
+            "gas_price": "0165a0bc00",
+            "gas_limit": "928a",
+            "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
+            "value": "",
+            "erc_flag": "20",
+            "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
+            "chain_id": "04"
+        }
     }
 ```
 
@@ -659,46 +517,26 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum ERC20 Trusted UI, the parameters of extra tag can be used for customizing the icons, background color, token name, full display name of token, and decimal amount for the Trusted UI. For example, if I assign my parameters in the extra tag as following JSON data format, and then the secure UI will show UI as these parameters.
 ```java
-{
-
-   "path":"m\/44'\/60'\/0'\/0\/0",
-
-     "tx":{
-
-        "nonce":"5",
-
-        "gas_price":"12a05f200",
-
-        "gas_limit":"5d82",
-
-        "to":"0d8775f648430679a709e98d2b0cb6250d2887ef",
-
-        "value":"",
-
-        "erc_flag":"20",
-
-        "data":"a9059cbb000000000000000000000000c24c375a77baf82750c46f1c76c809d5ad4c6769000000000000000000000000000000000000000000000003db72f26a08530000",
-
-        "chain_id":"1"
-
-     },
-
-"currency":"USD",
-
-
-   "extra": {
-
-        "erc20_icon": "**<144*144 png image file raw data converted as HEX string>**",
-
-        "erc20_symbol": "HAK",
-
-        "erc20_displayname": "HAWK_TOKEN",
-
-        "erc20_decimal": "18"
-
-   }
-
-}
+    {
+        "path":"m\/44'\/60'\/0'\/0\/0",
+        "tx":{
+            "nonce":"5",
+            "gas_price":"12a05f200",
+            "gas_limit":"5d82",
+            "to":"0d8775f648430679a709e98d2b0cb6250d2887ef",
+            "value":"",
+            "erc_flag":"20",
+            "data":"a9059cbb000000000000000000000000c24c375a77baf82750c46f1c76c809d5ad4c6769000000000000000000000000000000000000000000000003db72f26a08530000",
+            "chain_id":"1"
+        },
+        "currency":"USD",
+        "extra": {
+            "erc20_icon": "**<144*144 png image file raw data converted as HEX string>**",
+            "erc20_symbol": "HAK",
+            "erc20_displayname": "HAWK_TOKEN",
+            "erc20_decimal": "18"
+        }
+    }
 ```
 The parameters of extra tag are defined as follows:
 
@@ -717,58 +555,36 @@ The parameters of extra tag are defined as follows:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC20 smart contract methods](https://theethereum.wiki/w/index.php/ERC20_Token_Standard), ZKMS supports the ERC20 transfer function with data parsing. For other functions, the trusted UI will show an unknown function with raw HEX data for user confirmation.
 
 ```java
-contract ERC20Interface {
+    contract ERC20Interface {
+        function totalSupply() public view returns (uint);
+        function balanceOf(address tokenOwner) public view returns (uint balance);
+        function allowance(address tokenOwner, address spender) public view returns (uint remaining);
+        function transfer(address to, uint tokens) public returns (bool success); **// ZKMS support it now.**
+        function approve(address spender, uint tokens) public returns (bool success);
+        function transferFrom(address from, address to, uint tokens) public returns (bool success);
 
-function totalSupply() public view returns (uint);
-
-function balanceOf(address tokenOwner) public view returns (uint balance);
-
-function allowance(address tokenOwner, address spender) public view returns (uint remaining);
-
-function transfer(address to, uint tokens) public returns (bool success); **// ZKMS support it now.**
-
-function approve(address spender, uint tokens) public returns (bool success);
-
-function transferFrom(address from, address to, uint tokens) public returns (bool success);
-
-  
-  
-
-event Transfer(address indexed from, address indexed to, uint tokens);
-
-event Approval(address indexed tokenOwner, address indexed spender, uint tokens);
-
-}
+        event Transfer(address indexed from, address indexed to, uint tokens);
+        event Approval(address indexed tokenOwner, address indexed spender, uint tokens);
+    }
 ```
 
 **Signing transaction for Ethereum ERC721:**
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum ERC721, the parameters of extra tag can be used to customize the icon and the full name of ERC721 token for secure UI. Unlike ERC20, the erc_flag and erc20_symbol for the ERC721 tag can’t be used for customizing the Trusted UI. For the Trusted UI display, erc_flag must be “721” and erc20_symbol must be "ERC-721". Assigning the parameters in the extra tag like following example JSON data format will cause the Trusted UI to be shown with the specified parameters.
 ```java
-{
-
-   "path": "m/44'/60'/0'/0/0",
-
-     "tx" : {
-
-        "nonce": "04",
-
-        "gas_price": "0165a0bc00",
-
-        "gas_limit": "493e0",
-
-        "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
-
-        "value": "",
-
-        "erc_flag": "721",
-
-        "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
-
-        "chain_id": "03"
-
-     }
-}
+    {
+        "path": "m/44'/60'/0'/0/0",
+        "tx" : {
+            "nonce": "04",
+            "gas_price": "0165a0bc00",
+            "gas_limit": "493e0",
+            "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
+            "value": "",
+            "erc_flag": "721",
+            "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
+            "chain_id": "03"
+        }
+    }
 ```
 
  <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/10.png" align="middle" width="280"></p>
@@ -848,19 +664,13 @@ int result = mZKMS.signMessage(unique_id, coin_type, strJson, ByteArrayHolderPar
 ### A. Ethereum coin
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Below is a sample Ethereum JSON message format for signing. The data fields in JSON only support ASCII strings. In the sample JSON data field, “48656c6c6f” is HEX string data of “Hello”. In other words, you must convert your ASCII string to HEX string data first, then put it into the data field for composing the input strJson parameter. The version field is implemented by [EIP191](https://eips.ethereum.org/EIPS/eip-191) and must be set to 0x45.
 ```java
-{
-
-   "path": "m/44'/60'/0'/0/0",
-
-     "message" : {
-
-        "version": "45",
-
-        "data": "48656c6c6f"
-
-     }
-
-}
+    {
+        "path": "m/44'/60'/0'/0/0",
+        "message" : {
+            "version": "45",
+            "data": "48656c6c6f"
+        }
+    }
 ```
 Message data in JSON should contain version and data tags.
 
