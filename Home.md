@@ -85,7 +85,7 @@ For example:
 
 ## 2.4 API execution result
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Most functions in ZKMS return a value. Definitions are listed in the RESULT class. If a function doesn't seem to work, please check the return value in the RESULT class.
-Return value definitions can be found at [https://github.com/htczion/ZKMS/wiki/RESULT.java](https://github.com/htczion/ZKMS/wiki/RESULT.java)
+Return value definitions can be found at [https://github.com/htczion/ZKMA/blob/master/HtcWalletSDK/src/main/java/com/htc/htcwalletsdk/Export/RESULT.java](https://github.com/htczion/ZKMA/blob/master/HtcWalletSDK/src/main/java/com/htc/htcwalletsdk/Export/RESULT.java)
 
 
 # 3. Build your wallet step by step
