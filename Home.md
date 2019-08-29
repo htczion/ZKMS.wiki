@@ -349,7 +349,7 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
-Json Examples:  
+JSON Examples:  
 ```js
     // A bitcoin JSON sample
     
