@@ -349,415 +349,6 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
-JSON Examples:  
-```js
-    // A bitcoin JSON sample
-    
-    {
-    
-           "tx_version": "01",
-    
-           "tx_inputs_count": "01",
-    
-           "tx_inputs": [
-    
-            {
-    
-               "path": "m/44'/0'/0'/0/0",
-    
-               "tx_id": "9c6700b994e811bc6c4ca6c83a3776fafa4f720f06a2240d3efb451791aa7b8b",
-    
-               "tx_index": "00",
-    
-               "scriptSig": "4104e0bf225f8998c7e3dc99899ce2f08d87969ee1bdc0f0759941134f375fd1e8eecba4db44e3f76dce7fd16262c2ca9e93628eafde3d5a6ffa99ae13e74bbc54f6ac",
-    
-               "sequence": "ffffffff",
-    
-               "amount": "e86f7932"
-    
-              }
-    
-             ],
-    
-             "tx_outputs_count": "01",
-    
-             "tx_outputs": [
-    
-              {
-    
-               "amount": "48bc4631",
-    
-               "address": "3P14159f73E4gFr7JterCCQh9QjiTjiZrG"
-    
-              }
-             ],
-
-             "tx_changes_count": "01",
-    
-             "tx_changes": [
-    
-                 {
-    
-                     "path": "m/44'/0'/0'/0/0",
-    
-                     "amount": "002d3101"
-    
-                 }
-    
-              ],
-    
-              "lock_time": "1234"
-    
-    }
-   ```
-   ```js
-    // A litecoin JSON sample
-    
-    {
-    
-          "tx_version": "01",
-    
-          "tx_inputs_count": "01",
-    
-          "tx_inputs": [
-    
-            {
-    
-             "path": "m/44'/02'/0'/0/0",
-    
-             "tx_id": "9c6700b994e811bc6c4ca6c83a3776fafa4f720f06a2240d3efb451791aa7b8b",
-    
-             "tx_index": "00",
-    
-             "scriptSig": "76a914feb5f43851477b22f68db0523351c4debbc67a7588ac",
-    
-             "sequence": "ffffffff",
-    
-             "amount": "e86f7932"
-    
-            }
-    
-          ],
-    
-    "tx_outputs_count": "01",
-    
-         "tx_outputs": [
-    
-          {
-    
-               "amount": "48bc4631",
-    
-               "address": "n4jjuARyw1nnHhta1fR5khPFS5i1BDakX6"
-    
-          }
-    
-         ],
-    
-    "tx_changes_count": "01",
-    
-      "tx_changes": [
-    
-       {
-    
-         "path": "m/44'/02'/0'/0/0",
-    
-         "amount": "002d3101"
-    
-       }
-    
-      ],
-    
-    "lock_time": "00"
-    
-    }
-    
-   ```
-   ```js
-    // A ethereum JSON sample
-    
-    {
-    
-      "path": "m/44'/60'/0'/0/0",
-    
-         "tx": {
-    
-           "nonce": "01",
-    
-           "gas_price": "09184e72a000",
-    
-           "gas_limit": "493e0",
-    
-           "to": "d8A7297522A2e30bE59f66e8CB2B06c89a50490c",
-    
-           "value": "38d7ea4c68000",
-    
-           "erc_flag": "0",
-    
-          "data": "",
-    
-           "chain_id": "04"
-    
-         }
-    
-    }
-    
-   ```
-   ```js
-    // A Ethereum ERC20 JSON sample
-    
-    {
-    
-       "path": "m/44'/60'/0'/0/0",
-    
-         "tx": {
-    
-             "nonce": "04",
-    
-             "gas_price": "0165a0bc00",
-    
-             "gas_limit": "928a",
-    
-             "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
-    
-             "value": "",
-    
-             "erc_flag": "20",
-    
-             "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
-    
-             "chain_id": "04"
-    
-          }
-    
-    }
-```
-```js
-// A Bitcoin Cash(BCH) JSON sample
-{
-  "tx_version": "02",
-  "tx_inputs_count": "01",
-  "tx_inputs": [
-    {
-      "path": "m/44'/145'/0'/0/0",
-      "tx_id": "42a9afa7d0be8aa574ba9e5fd27f07c31610469eb86395de6f69386a259d43aa",
-      "tx_index": "00",
-      "scriptSig": "76a914c6ab328b8bd42e6986948b3e0206e2a33c5ff0ee88ac",
-      "sequence": "FEFFFFFF",
-      "amount": "80841e"
-    }
-  ],
-  "tx_outputs_count": "01",
-  "tx_outputs": [
-    {
-      "amount": "40420f",
-      "address": "bitcoincash:qppfx64ss3k5smqj8v8yua28amsysdhdhv5ymjlr64"
-    }
-  ],
-  "tx_changes_count": "01",
-  "tx_changes": [
-    {
-      "path": "m/44'/145'/0'/0/0",
-      "amount": "d63d0f"
-    }
-  ],
-  "lock_time": "0"
-}
-```
-```js
-// A Ethereum Cash(ETH) JSON sample for ERC20
-{
-
-   "path":"m\/44'\/60'\/0'\/0\/0",
-
-     "tx":{
-
-        "nonce":"5",
-
-        "gas_price":"12a05f200",
-
-        "gas_limit":"5d82",
-
-        "to":"0d8775f648430679a709e98d2b0cb6250d2887ef",
-
-        "value":"",
-
-        "erc_flag":"20",
-
-        "data":"a9059cbb000000000000000000000000c24c375a77baf82750c46f1c76c809d5ad4c6769000000000000000000000000000000000000000000000003db72f26a08530000",
-
-        "chain_id":"1"
-
-     },
-
-"currency":"USD",
-
-
-   "extra": {
-
-        "erc20_icon": "**<144*144 png image file raw data converted as HEX string>**",
-
-        "erc20_symbol": "HAK",
-
-        "erc20_displayname": "HAWK_TOKEN",
-
-        "erc20_decimal": "18"
-
-   }
-
-}
-```
-```js
-// A Ethereum Cash(ETH) JSON sample for ERC721
-{
-
-   "path": "m/44'/60'/0'/0/0",
-
-     "tx" : {
-
-        "nonce": "04",
-
-        "gas_price": "0165a0bc00",
-
-        "gas_limit": "493e0",
-
-        "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
-
-        "value": "",
-
-        "erc_flag": "721",
-
-        "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
-
-        "chain_id": "03"
-
-     },
-
-   "extra": {
-
-        "erc20_icon": "**<144*144 png image file raw data converted as HEX string>**",
-
-        "erc20_symbol": "ERC-721",
-
-        "erc20_displayname": "Crypto Kitties"
-
-   }
-
-}
-```
-
-```js
-// BNB send
-{
-  "path": "m/44'/714'/0'/0/0",
-  "type": "send",
-  "fee": "37500",
-  "bnb": {
-    "account_number":"147862",
-    "chain_id":"Binance-Chain-Tigris",
-    "data":null,
-    "memo":"0to1",
-    "msgs":[
-      {
-        "inputs":[
-          {
-            "address":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
-            "coins":[
-              {
-                "amount":10000000,
-                "denom":"BNB"
-              }
-            ]
-          }
-        ],
-        "outputs":[
-          {
-            "address":"bnb1rd6sm3msuskvac59du4ms7z2777smvk4rknzdf",
-            "coins":[
-              {
-                "amount":10000000,
-                "denom":"BNB"
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "sequence":"1",
-    "source":"2"
-  }
-}
-```
-
-```js
-// BNB buy order
-{
-	"path": "m/44'/714'/0'/0/0",
-	"type": "order",
-	"fee": "0",
-    "bnb": {
-		"account_number":"147862",
-		"chain_id":"Binance-Chain-Tigris",
-		"data":null,
-		"memo":"",
-		"msgs":[
-			{
-				"id":"FD1818094FC7AE7B2F46B68706C3B117B1E83860-3",
-				"ordertype":2,
-				"price":341124,
-				"quantity":200000000,
-				"sender":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
-				"side":1,
-				"symbol":"LTO-BDF_BNB",
-				"timeinforce":3
-			}
-		],
-		"sequence":"2",
-		"source":"0"
-	},
-	"extra": {
-		"displayname": "HAWK TOKEN",
-		"dst_icon": "**<144*144 png image file raw data converted as HEX string>**"
-	}
-}
-
-```
-
-```js
-// BNB sell order
-{
-	"path": "m/44'/714'/0'/0/0",
-	"type": "order",
-	"fee": "0",
-    "bnb": {
-		"account_number":"147862",
-		"chain_id":"Binance-Chain-Tigris",
-		"data":null,
-		"memo":"",
-		"msgs":[
-			{
-				"id":"FD1818094FC7AE7B2F46B68706C3B117B1E83860-4",
-				"ordertype":2,
-				"price":309825,
-				"quantity":100000000,
-				"sender":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
-				"side":2,
-				"symbol":"LTO-BDF_BNB",
-				"timeinforce":3
-			}
-		],
-		"sequence":"3",
-		"source":"2"
-	},
-	"extra": {
-		"displayname": "HAWK TOKEN",
-		"dst_icon": "**<144*144 png image file raw data converted as HEX string>**"
-	}
-}
-
-```
-
-
-
 ### 3.11.1 JSON format
 JSON field definitions are set by each coin type.
 In case of Bitcoin, JSON format is as follows:
@@ -987,6 +578,151 @@ The parameters of extra tag are defined as follows:
 <p align="center"> <b>Figure 10. Trusted UI for signing a ERC721 transaction</b></p>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC721 smart contract methods](http://erc721.org/), ZKMS only supports the ERC20 transfer method now. For data formats not supported by ZKMS, the Trusted UI signature screen shows an unknown method with raw HEX data for the user to confirm.
+
+**Signing transaction for BCH:**
+```js
+// A Bitcoin Cash(BCH) JSON sample
+{
+  "tx_version": "02",
+  "tx_inputs_count": "01",
+  "tx_inputs": [
+    {
+      "path": "m/44'/145'/0'/0/0",
+      "tx_id": "42a9afa7d0be8aa574ba9e5fd27f07c31610469eb86395de6f69386a259d43aa",
+      "tx_index": "00",
+      "scriptSig": "76a914c6ab328b8bd42e6986948b3e0206e2a33c5ff0ee88ac",
+      "sequence": "FEFFFFFF",
+      "amount": "80841e"
+    }
+  ],
+  "tx_outputs_count": "01",
+  "tx_outputs": [
+    {
+      "amount": "40420f",
+      "address": "bitcoincash:qppfx64ss3k5smqj8v8yua28amsysdhdhv5ymjlr64"
+    }
+  ],
+  "tx_changes_count": "01",
+  "tx_changes": [
+    {
+      "path": "m/44'/145'/0'/0/0",
+      "amount": "d63d0f"
+    }
+  ],
+  "lock_time": "0"
+}
+```
+**Signing transaction for BNB send:**
+```js
+// BNB send
+{
+  "path": "m/44'/714'/0'/0/0",
+  "type": "send",
+  "fee": "37500",
+  "bnb": {
+    "account_number":"147862",
+    "chain_id":"Binance-Chain-Tigris",
+    "data":null,
+    "memo":"0to1",
+    "msgs":[
+      {
+        "inputs":[
+          {
+            "address":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
+            "coins":[
+              {
+                "amount":10000000,
+                "denom":"BNB"
+              }
+            ]
+          }
+        ],
+        "outputs":[
+          {
+            "address":"bnb1rd6sm3msuskvac59du4ms7z2777smvk4rknzdf",
+            "coins":[
+              {
+                "amount":10000000,
+                "denom":"BNB"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sequence":"1",
+    "source":"2"
+  }
+}
+```
+**Signing transaction for BNB buy order:**
+```js
+// BNB buy order
+{
+	"path": "m/44'/714'/0'/0/0",
+	"type": "order",
+	"fee": "0",
+    "bnb": {
+		"account_number":"147862",
+		"chain_id":"Binance-Chain-Tigris",
+		"data":null,
+		"memo":"",
+		"msgs":[
+			{
+				"id":"FD1818094FC7AE7B2F46B68706C3B117B1E83860-3",
+				"ordertype":2,
+				"price":341124,
+				"quantity":200000000,
+				"sender":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
+				"side":1,
+				"symbol":"LTO-BDF_BNB",
+				"timeinforce":3
+			}
+		],
+		"sequence":"2",
+		"source":"0"
+	},
+	"extra": {
+		"displayname": "HAWK TOKEN",
+		"dst_icon": "**<144*144 png image file raw data converted as HEX string>**"
+	}
+}
+
+```
+**Signing transaction for BNB sell order:**
+```js
+// BNB sell order
+{
+	"path": "m/44'/714'/0'/0/0",
+	"type": "order",
+	"fee": "0",
+    "bnb": {
+		"account_number":"147862",
+		"chain_id":"Binance-Chain-Tigris",
+		"data":null,
+		"memo":"",
+		"msgs":[
+			{
+				"id":"FD1818094FC7AE7B2F46B68706C3B117B1E83860-4",
+				"ordertype":2,
+				"price":309825,
+				"quantity":100000000,
+				"sender":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
+				"side":2,
+				"symbol":"LTO-BDF_BNB",
+				"timeinforce":3
+			}
+		],
+		"sequence":"3",
+		"source":"2"
+	},
+	"extra": {
+		"displayname": "HAWK TOKEN",
+		"dst_icon": "**<144*144 png image file raw data converted as HEX string>**"
+	}
+}
+
+```
 
 ## 3.12  Clearing the current seed from your wallet
 
