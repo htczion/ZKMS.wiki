@@ -517,7 +517,7 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
         },
         "currency":"USD",
         "extra": {
-            "erc20_icon": "**<144*144 png image file raw data converted as HEX string>**",
+            "erc20_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**",
             "erc20_symbol": "HAK",
             "erc20_displayname": "HAWK_TOKEN",
             "erc20_decimal": "18"
@@ -526,7 +526,7 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 ```
 The parameters of extra tag are defined as follows:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_icon: ERC20 Token icon binary data, the icon is png file format and don’t exceed 144 X 144 pixels, please convert to HEX String before put on json field.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_icon: ERC20 Token icon binary data, the icon is png file format and don’t exceed 146*146(Exodus) or 72*72(Breeze2) pixels, please convert to HEX String before put on json field.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_symbol: ERC20 token name
 
@@ -684,7 +684,7 @@ The parameters of extra tag are defined as follows:
 	},
 	"extra": {
 		"displayname": "HAWK TOKEN",
-		"dst_icon": "**<144*144 png image file raw data converted as HEX string>**"
+		"dst_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**"
 	}
 }
 
@@ -718,7 +718,7 @@ The parameters of extra tag are defined as follows:
 	},
 	"extra": {
 		"displayname": "HAWK TOKEN",
-		"dst_icon": "**<144*144 png image file raw data converted as HEX string>**"
+		"dst_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**"
 	}
 }
 
