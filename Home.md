@@ -37,7 +37,7 @@ allprojects {
 	}
 }
 ```
-Step 2. Add the dependency to .\app\build.gradle , ex: version is 3.3.0b  
+Step 2. Add the dependency to .\app\build.gradle , ex: version is 3.3.0  
 ```java
 dependencies {
         implementation 'com.github.htczion:ZKMS:<version>'
