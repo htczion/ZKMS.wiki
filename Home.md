@@ -296,7 +296,7 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 PublicKeyHolderParcel sendPublicKeyHolder, receivePublicKeyHolder;
 
 // You can get a public key for send or receive purpose, index can be increased by SDK or parameter.
-// coin_type: 0=BitCoin, 2=LiteCoin, 60=Ethereum
+// coin_type: 0=BitCoin, 2=LiteCoin, 60=Ethereum, 145=Bitcoin Cash(BCH)
 sendPublicKeyHolder = mZKMS.getSendPublicKey(unique_id, coin_type);
 sendPublicKeyHolder = mZKMS.getSendPublicKeyWithIdx(unique_id, coin_type, keyIdx);
 receivePublicKeyHolder = mZKMS.getReceivePublicKey(unique_id, coin_type);
