@@ -349,6 +349,11 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
+ <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/all_signTransaction.png" align="middle" width="700"></p>
+
+<p align="center"> <b>Figure 8. Show the security UI for sign a transaction by coin type</b></p>
+
+
 ### 3.11.1 JSON format
 JSON field definitions are set by each coin type.
 In case of Bitcoin, JSON format is as follows:
@@ -492,12 +497,6 @@ Fee = tx_inputs.amount - tx_outputs.amount - tx_changes.amount
         }
     }
 ```
-
- <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/all_signTransaction.png" align="middle" width="700"></p>
-
-<p align="center"> <b>Figure 8. Show the security UI for sign a transaction by coin type</b></p>
-
-To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
 **Signing transaction for Ethereum ERC20:**
 
@@ -736,7 +735,7 @@ int result = mZKMS.clearSeed(unique_id);
 ```
  <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMS/image/11.png" align="middle" width="280"></p>
     
-<p align="center"> <b>Figure 11. ‽Trusted UI for clearing an existing seed.‽</b></p>
+<p align="center"> <b>Figure 11. Trusted UI for clearing an existing seed.</b></p>
 
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
