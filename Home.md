@@ -391,7 +391,7 @@ Fee = tx_inputs.amount - tx_outputs.amount - tx_changes.amount
 
 
 ### 3.11.2 JSON format examples:
-A. BitCoin:  
+### A. BitCoin:  
 ```java
 
     // A bitcoin JSON sample
@@ -425,7 +425,7 @@ A. BitCoin:
         "lock_time": "1234"
     }
 ```
-B. Litecoin:  
+### B. Litecoin:  
 ```java
     // A litecoin JSON sample
     {
@@ -458,7 +458,7 @@ B. Litecoin:
         "lock_time": "00"
     }
 ```
-C. Ethereum:  
+### C. Ethereum:  
 ```java
     // A ethereum JSON sample
     {
@@ -579,7 +579,7 @@ The parameters of extra tag are defined as follows:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC721 smart contract methods](http://erc721.org/), ZKMS only supports the ERC20 transfer method now. For data formats not supported by ZKMS, the Trusted UI signature screen shows an unknown method with raw HEX data for the user to confirm.
 
-**Signing transaction for BCH:**
+### D. Bitcoin Cash(BCH):  
 ```js
 // A Bitcoin Cash(BCH) JSON sample
 {
@@ -612,6 +612,8 @@ The parameters of extra tag are defined as follows:
   "lock_time": "0"
 }
 ```
+
+### E. Binance Coin(BNB):  
 **Signing transaction for BNB send:**
 ```js
 // BNB send
